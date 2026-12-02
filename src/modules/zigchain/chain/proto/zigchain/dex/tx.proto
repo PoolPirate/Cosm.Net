@@ -1,0 +1,181 @@
+syntax = "proto3";
+
+package zigchain.dex;
+
+import "amino/amino.proto";
+
+import "cosmos/base/v1beta1/coin.proto";
+
+import "cosmos/msg/v1/msg.proto";
+
+import "cosmos_proto/cosmos.proto";
+
+import "gogoproto/gogo.proto";
+
+import "zigchain/dex/params.proto";
+
+option go_package = "cosmossdk.io/api/zigchain/dex";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "TxProto";
+
+option java_package = "com.zigchain.dex";
+
+option objc_class_prefix = "ZDX";
+
+option php_metadata_namespace = "Zigchain\\Dex\\GPBMetadata";
+
+option php_namespace = "Zigchain\\Dex";
+
+option ruby_package = "Zigchain::Dex";
+
+message MsgUpdateParams {
+  option (amino.name) = "zigchain/x/dex/MsgUpdateParams";
+
+  option (cosmos.msg.v1.signer) = "authority";
+
+  string authority = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  Params params = 2 [
+    (amino.dont_omitempty) = true,
+    (gogoproto.nullable) = false
+  ];
+}
+
+message MsgUpdateParamsResponse {
+}
+
+message MsgCreatePool {
+  option (cosmos.msg.v1.signer) = "creator";
+
+  string creator = 1;
+
+  cosmos.base.v1beta1.Coin base = 2 [(gogoproto.nullable) = false];
+
+  cosmos.base.v1beta1.Coin quote = 3 [(gogoproto.nullable) = false];
+
+  string receiver = 4;
+}
+
+message MsgCreatePoolResponse {
+  string pool_id = 1;
+
+  cosmos.base.v1beta1.Coin base = 2 [(gogoproto.nullable) = false];
+
+  cosmos.base.v1beta1.Coin quote = 3 [(gogoproto.nullable) = false];
+
+  cosmos.base.v1beta1.Coin lpToken = 4 [(gogoproto.nullable) = false];
+}
+
+message MsgSwapExactIn {
+  option (cosmos.msg.v1.signer) = "signer";
+
+  string signer = 1;
+
+  cosmos.base.v1beta1.Coin incoming = 2 [(gogoproto.nullable) = false];
+
+  string pool_id = 3;
+
+  string receiver = 4;
+
+  cosmos.base.v1beta1.Coin outgoing_min = 5 [(gogoproto.nullable) = true];
+}
+
+message MsgSwapExactInResponse {
+  string pool_id = 1;
+
+  cosmos.base.v1beta1.Coin incoming = 2 [(gogoproto.nullable) = false];
+
+  cosmos.base.v1beta1.Coin outgoing = 3 [(gogoproto.nullable) = false];
+
+  cosmos.base.v1beta1.Coin fee = 4 [(gogoproto.nullable) = false];
+
+  string receiver = 5;
+
+  cosmos.base.v1beta1.Coin outgoing_min = 6 [(gogoproto.nullable) = true];
+}
+
+message MsgSwapExactOut {
+  option (cosmos.msg.v1.signer) = "signer";
+
+  string signer = 1;
+
+  cosmos.base.v1beta1.Coin outgoing = 2 [(gogoproto.nullable) = false];
+
+  string pool_id = 3;
+
+  string receiver = 4;
+
+  cosmos.base.v1beta1.Coin incoming_max = 5 [(gogoproto.nullable) = true];
+}
+
+message MsgSwapExactOutResponse {
+  string pool_id = 1;
+
+  cosmos.base.v1beta1.Coin incoming = 2 [(gogoproto.nullable) = false];
+
+  cosmos.base.v1beta1.Coin outgoing = 3 [(gogoproto.nullable) = false];
+
+  cosmos.base.v1beta1.Coin fee = 4 [(gogoproto.nullable) = false];
+
+  string receiver = 5;
+
+  cosmos.base.v1beta1.Coin incoming_max = 6 [(gogoproto.nullable) = true];
+}
+
+message MsgAddLiquidity {
+  option (cosmos.msg.v1.signer) = "creator";
+
+  string creator = 1;
+
+  string pool_id = 2;
+
+  cosmos.base.v1beta1.Coin base = 3 [(gogoproto.nullable) = false];
+
+  cosmos.base.v1beta1.Coin quote = 4 [(gogoproto.nullable) = false];
+
+  string receiver = 5;
+}
+
+message MsgAddLiquidityResponse {
+  cosmos.base.v1beta1.Coin lptoken = 1 [(gogoproto.nullable) = false];
+
+  cosmos.base.v1beta1.Coin actual_base = 2 [(gogoproto.nullable) = false];
+
+  cosmos.base.v1beta1.Coin actual_quote = 3 [(gogoproto.nullable) = false];
+
+  repeated cosmos.base.v1beta1.Coin returned_coins = 4 [(gogoproto.nullable) = false];
+}
+
+message MsgRemoveLiquidity {
+  option (cosmos.msg.v1.signer) = "creator";
+
+  string creator = 1;
+
+  cosmos.base.v1beta1.Coin lptoken = 2 [(gogoproto.nullable) = false];
+
+  string receiver = 3;
+}
+
+message MsgRemoveLiquidityResponse {
+  cosmos.base.v1beta1.Coin base = 1 [(gogoproto.nullable) = false];
+
+  cosmos.base.v1beta1.Coin quote = 2 [(gogoproto.nullable) = false];
+}
+
+service Msg {
+  option (cosmos.msg.v1.service) = true;
+
+  rpc UpdateParams ( MsgUpdateParams ) returns ( MsgUpdateParamsResponse );
+
+  rpc CreatePool ( MsgCreatePool ) returns ( MsgCreatePoolResponse );
+
+  rpc SwapExactIn ( MsgSwapExactIn ) returns ( MsgSwapExactInResponse );
+
+  rpc SwapExactOut ( MsgSwapExactOut ) returns ( MsgSwapExactOutResponse );
+
+  rpc AddLiquidity ( MsgAddLiquidity ) returns ( MsgAddLiquidityResponse );
+
+  rpc RemoveLiquidity ( MsgRemoveLiquidity ) returns ( MsgRemoveLiquidityResponse );
+}

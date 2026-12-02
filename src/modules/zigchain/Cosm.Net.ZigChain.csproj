@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<Import Project="..\..\..\version.props" />
+
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<LangVersion>latest</LangVersion>
+		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+		<Title>Cosm.Net</Title>
+		<Authors>Playwo</Authors>
+		<PackageIcon>logo.png</PackageIcon>
+		<PackageProjectUrl>https://github.com/PoolPirate/Cosm.Net</PackageProjectUrl>
+		<IncludeSymbols>True</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+		<RootNamespace>Cosm.Net</RootNamespace>
+		<Version>$(AssemblyVersion).620+zigchain.v6.2.0</Version>
+		<WarningsAsErrors>$(WarningsAsErrors);CS8785</WarningsAsErrors>
+		<DefaultItemExcludes>$(DefaultItemExcludes);lib/**;proto/**</DefaultItemExcludes>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Cosm.Net" Version="$(AssemblyVersion)" />
+		<PackageReference Include="Cosm.Net.Generators.Proto" Version="$(AssemblyVersion)" PrivateAssets="all" />
+		<PackageReference Include="Grpc.Tools" Version="2.67.0" PrivateAssets="all" />
+		<PackageReference Include="Google.Api.Gax.Grpc" Version="4.9.0" />
+		<None Include="../../../resources/logo.png" Pack="true" PackagePath="" />
+	</ItemGroup>
+
+	<Target Name="CollectProtos" BeforeTargets="BeforeBuild">
+		<MakeDir Directories="proto" />
+		<Exec Command="node ../../proto-cloner/dist/update-proto-dir.js proto-chain.json" />
+		<ItemGroup>
+			<Protobuf Include="proto/**/*.proto" ProtoRoot="proto" GrpcServices="Client"
+				Exclude="proto/google/**/*.proto;
+					proto/cosmos/benchmark/**/*.proto;proto/cosmos/counter/**/*.proto;
+					proto/cosmos/crisis/**/*.proto;proto/cosmos/epochs/**/*.proto" />
+		</ItemGroup>
+	</Target>
+</Project>

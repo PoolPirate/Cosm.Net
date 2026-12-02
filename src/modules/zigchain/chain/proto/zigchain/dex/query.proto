@@ -1,0 +1,168 @@
+syntax = "proto3";
+
+package zigchain.dex;
+
+import "amino/amino.proto";
+
+import "gogoproto/gogo.proto";
+
+import "google/api/annotations.proto";
+
+import "cosmos/base/query/v1beta1/pagination.proto";
+
+import "zigchain/dex/params.proto";
+
+import "zigchain/dex/pool.proto";
+
+import "zigchain/dex/pools_meta.proto";
+
+import "zigchain/dex/pool_uids.proto";
+
+import "cosmos/base/v1beta1/coin.proto";
+
+option go_package = "cosmossdk.io/api/zigchain/dex";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "QueryProto";
+
+option java_package = "com.zigchain.dex";
+
+option objc_class_prefix = "ZDX";
+
+option php_metadata_namespace = "Zigchain\\Dex\\GPBMetadata";
+
+option php_namespace = "Zigchain\\Dex";
+
+option ruby_package = "Zigchain::Dex";
+
+message QueryParamsRequest {
+}
+
+message QueryParamsResponse {
+  Params params = 1 [
+    (amino.dont_omitempty) = true,
+    (gogoproto.nullable) = false
+  ];
+}
+
+message QueryGetPoolRequest {
+  string pool_id = 1;
+}
+
+message QueryGetPoolResponse {
+  Pool pool = 1 [(gogoproto.nullable) = false];
+}
+
+message QueryGetPoolBalancesRequest {
+  string pool_id = 1;
+}
+
+message QueryGetPoolBalancesResponse {
+  Pool pool = 1 [(gogoproto.nullable) = false];
+
+  repeated cosmos.base.v1beta1.Coin balances = 2 [(gogoproto.nullable) = false];
+}
+
+message QueryAllPoolRequest {
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+}
+
+message QueryAllPoolResponse {
+  repeated Pool pool = 1 [(gogoproto.nullable) = false];
+
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}
+
+message QueryGetPoolsMetaRequest {
+}
+
+message QueryGetPoolsMetaResponse {
+  PoolsMeta pools_meta = 1 [(gogoproto.nullable) = false];
+}
+
+message QueryGetPoolUidRequest {
+  string base = 1;
+
+  string quote = 2;
+}
+
+message QueryGetPoolUidResponse {
+  PoolUids pool_uids = 1 [(gogoproto.nullable) = false];
+}
+
+message QueryAllPoolUidsRequest {
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+}
+
+message QueryAllPoolUidsResponse {
+  repeated PoolUids pool_uids = 1 [(gogoproto.nullable) = false];
+
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}
+
+message QuerySwapInRequest {
+  string pool_id = 1;
+
+  string coin_in = 2;
+}
+
+message QuerySwapInResponse {
+  cosmos.base.v1beta1.Coin coin_out = 1 [(gogoproto.nullable) = false];
+
+  cosmos.base.v1beta1.Coin fee = 2 [(gogoproto.nullable) = false];
+}
+
+message QuerySwapOutRequest {
+  string pool_id = 1;
+
+  string coin_out = 2;
+}
+
+message QuerySwapOutResponse {
+  cosmos.base.v1beta1.Coin coin_in = 1 [(gogoproto.nullable) = false];
+
+  cosmos.base.v1beta1.Coin fee = 2 [(gogoproto.nullable) = false];
+}
+
+service Query {
+  rpc Params ( QueryParamsRequest ) returns ( QueryParamsResponse ) {
+    option (google.api.http) = { get: "/zigchain/dex/params" };
+  }
+
+  rpc GetPool ( QueryGetPoolRequest ) returns ( QueryGetPoolResponse ) {
+    option (google.api.http) = { get: "/zigchain/dex/pool/{pool_id}" };
+  }
+
+  rpc GetPoolBalances ( QueryGetPoolBalancesRequest ) returns ( QueryGetPoolBalancesResponse ) {
+    option (google.api.http) = { get: "/zigchain/dex/pool-balances/{pool_id}" };
+  }
+
+  rpc ListPool ( QueryAllPoolRequest ) returns ( QueryAllPoolResponse ) {
+    option (google.api.http) = { get: "/zigchain/dex/pool" };
+  }
+
+  rpc GetPoolsMeta ( QueryGetPoolsMetaRequest ) returns ( QueryGetPoolsMetaResponse ) {
+    option (google.api.http) = { get: "/zigchain/dex/pools_meta" };
+  }
+
+  rpc GetPoolUid ( QueryGetPoolUidRequest ) returns ( QueryGetPoolUidResponse ) {
+    option (google.api.http) = { get: "/zigchain/dex/pool_uids/{base}/{quote}" };
+  }
+
+  rpc ListPoolUids ( QueryAllPoolUidsRequest ) returns ( QueryAllPoolUidsResponse ) {
+    option (google.api.http) = { get: "/zigchain/dex/pool_uids" };
+  }
+
+  rpc SwapIn ( QuerySwapInRequest ) returns ( QuerySwapInResponse ) {
+    option (google.api.http) = {
+      get: "/zigchain/dex/swap_in/{pool_id}/{coin_in}"
+    };
+  }
+
+  rpc SwapOut ( QuerySwapOutRequest ) returns ( QuerySwapOutResponse ) {
+    option (google.api.http) = {
+      get: "/zigchain/dex/swap_out/{pool_id}/{coin_out}"
+    };
+  }
+}

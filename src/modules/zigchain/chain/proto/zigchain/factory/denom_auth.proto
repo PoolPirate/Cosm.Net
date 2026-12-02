@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package zigchain.factory;
+
+option go_package = "cosmossdk.io/api/zigchain/factory";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "DenomAuthProto";
+
+option java_package = "com.zigchain.factory";
+
+option objc_class_prefix = "ZFX";
+
+option php_metadata_namespace = "Zigchain\\Factory\\GPBMetadata";
+
+option php_namespace = "Zigchain\\Factory";
+
+option ruby_package = "Zigchain::Factory";
+
+message DenomAuth {
+  string denom = 1;
+
+  string bank_admin = 2;
+
+  string metadata_admin = 3;
+}

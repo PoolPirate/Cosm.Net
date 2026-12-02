@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package zigchain.dex;
+
+import "gogoproto/gogo.proto";
+
+import "cosmos/base/v1beta1/coin.proto";
+
+option go_package = "cosmossdk.io/api/zigchain/dex";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "PoolProto";
+
+option java_package = "com.zigchain.dex";
+
+option objc_class_prefix = "ZDX";
+
+option php_metadata_namespace = "Zigchain\\Dex\\GPBMetadata";
+
+option php_namespace = "Zigchain\\Dex";
+
+option ruby_package = "Zigchain::Dex";
+
+message Pool {
+  string pool_id = 1;
+
+  cosmos.base.v1beta1.Coin lp_token = 2 [(gogoproto.nullable) = false];
+
+  string creator = 3;
+
+  uint32 fee = 4;
+
+  string formula = 5;
+
+  repeated cosmos.base.v1beta1.Coin coins = 6 [(gogoproto.nullable) = false];
+
+  string address = 7;
+}
+
+message PoolPair {
+  string pool_id = 1;
+}

@@ -66,6 +66,7 @@
     <Project Path="src/modules/thorchain/Cosm.Net.Thorchain.csproj" />
     <Project Path="src/modules/umee/Cosm.Net.Umee.csproj" />
     <Project Path="src/modules/xion/Cosm.Net.Xion.csproj" />
+    <Project Path="src/modules/zigchain/Cosm.Net.ZigChain.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="test/Cosm.Net.Test.csproj" />

@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package zigchain.dex;
+
+option go_package = "cosmossdk.io/api/zigchain/dex";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "PoolUidsProto";
+
+option java_package = "com.zigchain.dex";
+
+option objc_class_prefix = "ZDX";
+
+option php_metadata_namespace = "Zigchain\\Dex\\GPBMetadata";
+
+option php_namespace = "Zigchain\\Dex";
+
+option ruby_package = "Zigchain::Dex";
+
+message PoolUids {
+  string pool_uid = 1;
+
+  string pool_id = 2;
+}

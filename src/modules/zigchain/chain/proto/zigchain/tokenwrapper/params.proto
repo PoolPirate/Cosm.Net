@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package zigchain.tokenwrapper;
+
+import "amino/amino.proto";
+
+import "gogoproto/gogo.proto";
+
+option go_package = "cosmossdk.io/api/zigchain/tokenwrapper";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "ParamsProto";
+
+option java_package = "com.zigchain.tokenwrapper";
+
+option objc_class_prefix = "ZTX";
+
+option php_metadata_namespace = "Zigchain\\Tokenwrapper\\GPBMetadata";
+
+option php_namespace = "Zigchain\\Tokenwrapper";
+
+option ruby_package = "Zigchain::Tokenwrapper";
+
+message Params {
+  option (amino.name) = "zigchain/x/tokenwrapper/Params";
+
+  option (gogoproto.equal) = true;
+}

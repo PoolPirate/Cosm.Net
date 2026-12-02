@@ -1,0 +1,175 @@
+syntax = "proto3";
+
+package zigchain.factory;
+
+import "amino/amino.proto";
+
+import "gogoproto/gogo.proto";
+
+import "google/api/annotations.proto";
+
+import "cosmos/base/query/v1beta1/pagination.proto";
+
+import "zigchain/factory/params.proto";
+
+import "zigchain/factory/denom.proto";
+
+import "zigchain/factory/denom_auth.proto";
+
+import "cosmos_proto/cosmos.proto";
+
+option go_package = "cosmossdk.io/api/zigchain/factory";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "QueryProto";
+
+option java_package = "com.zigchain.factory";
+
+option objc_class_prefix = "ZFX";
+
+option php_metadata_namespace = "Zigchain\\Factory\\GPBMetadata";
+
+option php_namespace = "Zigchain\\Factory";
+
+option ruby_package = "Zigchain::Factory";
+
+message QueryParamsRequest {
+}
+
+message QueryParamsResponse {
+  Params params = 1 [
+    (amino.dont_omitempty) = true,
+    (gogoproto.nullable) = false
+  ];
+}
+
+message QueryGetDenomRequest {
+  string denom = 1;
+}
+
+message QueryDenomResponse {
+  string denom = 1;
+
+  string total_minted = 2 [
+    (amino.dont_omitempty) = true,
+    (cosmos_proto.scalar) = "cosmos.Uint",
+    (gogoproto.customtype) = "cosmossdk.io/math.Uint",
+    (gogoproto.nullable) = false
+  ];
+
+  string total_supply = 3 [
+    (amino.dont_omitempty) = true,
+    (cosmos_proto.scalar) = "cosmos.Uint",
+    (gogoproto.customtype) = "cosmossdk.io/math.Uint",
+    (gogoproto.nullable) = false
+  ];
+
+  string total_burned = 4 [
+    (amino.dont_omitempty) = true,
+    (cosmos_proto.scalar) = "cosmos.Uint",
+    (gogoproto.customtype) = "cosmossdk.io/math.Uint",
+    (gogoproto.nullable) = false
+  ];
+
+  string minting_cap = 5 [
+    (amino.dont_omitempty) = true,
+    (cosmos_proto.scalar) = "cosmos.Uint",
+    (gogoproto.customtype) = "cosmossdk.io/math.Uint",
+    (gogoproto.nullable) = false
+  ];
+
+  string max_supply = 6 [
+    (amino.dont_omitempty) = true,
+    (cosmos_proto.scalar) = "cosmos.Uint",
+    (gogoproto.customtype) = "cosmossdk.io/math.Uint",
+    (gogoproto.nullable) = false
+  ];
+
+  bool can_change_minting_cap = 7 [(amino.dont_omitempty) = true];
+
+  string creator = 8;
+
+  string bank_admin = 9;
+
+  string metadata_admin = 10;
+
+  string remaining_mintable = 11 [
+    (amino.dont_omitempty) = true,
+    (cosmos_proto.scalar) = "cosmos.Uint",
+    (gogoproto.customtype) = "cosmossdk.io/math.Uint",
+    (gogoproto.nullable) = false
+  ];
+}
+
+message QueryDenomByAdminRequest {
+  string admin = 1;
+
+  cosmos.base.query.v1beta1.PageRequest pagination = 2;
+}
+
+message QueryAllDenomRequest {
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+}
+
+message QueryAllDenomResponse {
+  repeated DenomResponse denom = 1 [(gogoproto.nullable) = false];
+
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}
+
+message QueryDenomByAdminResponse {
+  repeated string denoms = 1 [(gogoproto.nullable) = false];
+
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}
+
+message QueryGetDenomAuthRequest {
+  string denom = 1;
+}
+
+message QueryDenomAuthResponse {
+  DenomAuth denom_auth = 1 [(gogoproto.nullable) = false];
+}
+
+message QueryAllDenomAuthRequest {
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+}
+
+message QueryAllDenomAuthResponse {
+  repeated DenomAuth denom_auth = 1 [(gogoproto.nullable) = false];
+
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}
+
+service Query {
+  rpc Params ( QueryParamsRequest ) returns ( QueryParamsResponse ) {
+    option (google.api.http) = { get: "/zigchain/factory/params" };
+  }
+
+  rpc Denom ( QueryGetDenomRequest ) returns ( QueryDenomResponse ) {
+    option (google.api.http) = { get: "/zigchain/factory/denom/{denom}" };
+  }
+
+  rpc DenomAll ( QueryAllDenomRequest ) returns ( QueryAllDenomResponse ) {
+    option (google.api.http) = { get: "/zigchain/factory/denom" };
+  }
+
+  rpc DenomsByAdmin ( QueryDenomByAdminRequest ) returns ( QueryDenomByAdminResponse ) {
+    option (google.api.http) = { get: "/zigchain/factory/denomByAdmin/{admin}" };
+  }
+
+  rpc DenomAuth ( QueryGetDenomAuthRequest ) returns ( QueryDenomAuthResponse ) {
+    option (google.api.http) = { get: "/zigchain/factory/denom_auth/{denom}" };
+  }
+
+  rpc ProposedDenomAuth ( QueryGetDenomAuthRequest ) returns ( QueryDenomAuthResponse ) {
+    option (google.api.http) = {
+      get: "/zigchain/factory/proposed_denom_auth/{denom}"
+    };
+  }
+
+  rpc ListDenomAuth ( QueryAllDenomAuthRequest ) returns ( QueryAllDenomAuthResponse ) {
+    option (google.api.http) = { get: "/zigchain/factory/denom_auth" };
+  }
+}

@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package zigchain.wasmx;
+
+import "amino/amino.proto";
+
+import "cosmos/msg/v1/msg.proto";
+
+import "cosmos_proto/cosmos.proto";
+
+import "gogoproto/gogo.proto";
+
+option go_package = "zigchain/x/wasmx/types";
+
+option (gogoproto.goproto_sizecache_all) = false;
+
+option (gogoproto.goproto_unkeyed_all) = false;
+
+option (gogoproto.goproto_unrecognized_all) = false;
+
+option (gogoproto.marshaler_all) = true;
+
+option (gogoproto.sizer_all) = true;
+
+option (gogoproto.unmarshaler_all) = true;
+
+message MsgExecuteContractEIP712 {
+  option (amino.name) = "zigchain/wasmx/MsgExecuteContractEIP712";
+
+  option (cosmos.msg.v1.signer) = "sender";
+
+  string sender = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  string contract = 2 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  string msg = 3;
+
+  string funds = 4;
+}
+
+message MsgExecuteContractEIP712Response {
+  bytes data = 1;
+}
+
+service Msg {
+  option (cosmos.msg.v1.service) = true;
+
+  rpc ExecuteContractEIP712 ( MsgExecuteContractEIP712 ) returns ( MsgExecuteContractEIP712Response );
+}

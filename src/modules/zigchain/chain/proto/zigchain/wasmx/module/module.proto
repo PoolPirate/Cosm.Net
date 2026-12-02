@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+package zigchain.wasmx.module;
+
+import "cosmos/app/v1alpha1/module.proto";
+
+option go_package = "cosmossdk.io/api/zigchain/wasmx/module";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "ModuleProto";
+
+option java_package = "com.zigchain.wasmx.module";
+
+option objc_class_prefix = "ZWM";
+
+option php_metadata_namespace = "Zigchain\\Wasmx\\Module\\GPBMetadata";
+
+option php_namespace = "Zigchain\\Wasmx\\Module";
+
+option ruby_package = "Zigchain::Wasmx::Module";
+
+message Module {
+  option (cosmos.app.v1alpha1.module) = { go_import: "zigchain/x/wasmx" };
+
+  string authority = 1;
+}

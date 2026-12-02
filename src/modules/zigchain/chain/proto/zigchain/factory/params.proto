@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package zigchain.factory;
+
+import "amino/amino.proto";
+
+import "gogoproto/gogo.proto";
+
+option go_package = "cosmossdk.io/api/zigchain/factory";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "ParamsProto";
+
+option java_package = "com.zigchain.factory";
+
+option objc_class_prefix = "ZFX";
+
+option php_metadata_namespace = "Zigchain\\Factory\\GPBMetadata";
+
+option php_namespace = "Zigchain\\Factory";
+
+option ruby_package = "Zigchain::Factory";
+
+message Params {
+  option (amino.name) = "zigchain/x/factory/Params";
+
+  option (gogoproto.equal) = true;
+
+  string create_fee_denom = 1;
+
+  string create_fee_amount = 2 [
+    (gogoproto.customtype) = "cosmossdk.io/math.Int",
+    (gogoproto.nullable) = false
+  ];
+
+  string beneficiary = 3;
+}

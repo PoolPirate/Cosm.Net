@@ -1,0 +1,314 @@
+syntax = "proto3";
+
+package zigchain.factory;
+
+import "amino/amino.proto";
+
+import "cosmos/msg/v1/msg.proto";
+
+import "cosmos_proto/cosmos.proto";
+
+import "gogoproto/gogo.proto";
+
+import "zigchain/factory/params.proto";
+
+import "cosmos/base/v1beta1/coin.proto";
+
+import "cosmos/bank/v1beta1/bank.proto";
+
+option go_package = "cosmossdk.io/api/zigchain/factory";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "TxProto";
+
+option java_package = "com.zigchain.factory";
+
+option objc_class_prefix = "ZFX";
+
+option php_metadata_namespace = "Zigchain\\Factory\\GPBMetadata";
+
+option php_namespace = "Zigchain\\Factory";
+
+option ruby_package = "Zigchain::Factory";
+
+message MsgUpdateParams {
+  option (amino.name) = "zigchain/x/factory/MsgUpdateParams";
+
+  option (cosmos.msg.v1.signer) = "authority";
+
+  string authority = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  Params params = 2 [
+    (amino.dont_omitempty) = true,
+    (gogoproto.nullable) = false
+  ];
+}
+
+message MsgUpdateParamsResponse {
+}
+
+message MsgRegisterNativeERC20 {
+  option (amino.name) = "zigchain/x/factory/MsgRegisterNativeERC20";
+
+  option (cosmos.msg.v1.signer) = "authority";
+
+  string authority = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  cosmos.bank.v1beta1.Metadata metadata = 2 [(gogoproto.nullable) = false];
+}
+
+message MsgRegisterNativeERC20Response {
+}
+
+message MsgCreateDenom {
+  option (cosmos.msg.v1.signer) = "creator";
+
+  string creator = 1;
+
+  string sub_denom = 2;
+
+  string minting_cap = 3 [
+    (amino.dont_omitempty) = true,
+    (cosmos_proto.scalar) = "cosmos.Uint",
+    (gogoproto.customtype) = "cosmossdk.io/math.Uint",
+    (gogoproto.nullable) = false
+  ];
+
+  bool can_change_minting_cap = 4;
+
+  string URI = 5;
+
+  string URI_hash = 6;
+
+  string description = 7;
+}
+
+message MsgCreateDenomResponse {
+  string creator = 1;
+
+  string bank_admin = 2;
+
+  string metadata_admin = 3;
+
+  string denom = 4;
+
+  string minting_cap = 5 [
+    (amino.dont_omitempty) = true,
+    (cosmos_proto.scalar) = "cosmos.Uint",
+    (gogoproto.customtype) = "cosmossdk.io/math.Uint",
+    (gogoproto.nullable) = false
+  ];
+
+  bool can_change_minting_cap = 6;
+
+  string URI = 7;
+
+  string URI_hash = 8;
+}
+
+message MsgMintAndSendTokens {
+  option (cosmos.msg.v1.signer) = "signer";
+
+  string signer = 1;
+
+  cosmos.base.v1beta1.Coin token = 2 [(gogoproto.nullable) = false];
+
+  string recipient = 3;
+}
+
+message MsgMintAndSendTokensResponse {
+  cosmos.base.v1beta1.Coin token_minted = 1;
+
+  string recipient = 2;
+
+  cosmos.base.v1beta1.Coin total_minted = 3;
+
+  cosmos.base.v1beta1.Coin total_supply = 4;
+}
+
+message MsgUpdateDenomURI {
+  option (cosmos.msg.v1.signer) = "signer";
+
+  string signer = 1;
+
+  string denom = 2;
+
+  string URI = 3;
+
+  string URI_hash = 4;
+}
+
+message MsgUpdateDenomURIResponse {
+  string denom = 1;
+
+  string URI = 2;
+
+  string URI_hash = 3;
+}
+
+message MsgUpdateDenomMintingCap {
+  option (cosmos.msg.v1.signer) = "signer";
+
+  string signer = 1;
+
+  string denom = 2;
+
+  string minting_cap = 3 [
+    (amino.dont_omitempty) = true,
+    (cosmos_proto.scalar) = "cosmos.Uint",
+    (gogoproto.customtype) = "cosmossdk.io/math.Uint",
+    (gogoproto.nullable) = false
+  ];
+
+  bool can_change_minting_cap = 4;
+}
+
+message MsgUpdateDenomMintingCapResponse {
+  string denom = 1;
+
+  string minting_cap = 2 [
+    (amino.dont_omitempty) = true,
+    (cosmos_proto.scalar) = "cosmos.Int",
+    (gogoproto.customtype) = "cosmossdk.io/math.Uint",
+    (gogoproto.nullable) = false
+  ];
+
+  bool can_change_minting_cap = 3;
+}
+
+message MsgUpdateDenomMetadataAuth {
+  option (cosmos.msg.v1.signer) = "signer";
+
+  string signer = 1;
+
+  string denom = 2;
+
+  string metadata_admin = 3;
+}
+
+message MsgUpdateDenomMetadataAuthResponse {
+  string denom = 1;
+
+  string metadata_admin = 2;
+}
+
+message MsgBurnTokens {
+  option (cosmos.msg.v1.signer) = "signer";
+
+  string signer = 1;
+
+  cosmos.base.v1beta1.Coin token = 2 [(gogoproto.nullable) = false];
+}
+
+message MsgBurnTokensResponse {
+  cosmos.base.v1beta1.Coin amount_burned = 1 [(gogoproto.nullable) = false];
+}
+
+message MsgSetDenomMetadata {
+  option (cosmos.msg.v1.signer) = "signer";
+
+  string signer = 1;
+
+  cosmos.bank.v1beta1.Metadata metadata = 2 [(gogoproto.nullable) = false];
+}
+
+message MsgSetDenomMetadataResponse {
+  cosmos.bank.v1beta1.Metadata metadata = 1;
+}
+
+message MsgWithdrawModuleFees {
+  option (cosmos.msg.v1.signer) = "signer";
+
+  string signer = 1;
+
+  string receiver = 2;
+}
+
+message MsgWithdrawModuleFeesResponse {
+  string signer = 1;
+
+  string receiver = 2;
+
+  repeated cosmos.base.v1beta1.Coin amounts = 3 [(gogoproto.nullable) = false];
+}
+
+message MsgProposeDenomAdmin {
+  option (amino.name) = "zigchain/x/factory/MsgProposeDenomAdmin";
+
+  option (cosmos.msg.v1.signer) = "signer";
+
+  string signer = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  string denom = 2;
+
+  string bank_admin = 3 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  string metadata_admin = 4 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+
+message MsgProposeDenomAdminResponse {
+  string denom = 1;
+
+  string bank_admin = 2 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  string metadata_admin = 3 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+
+message MsgClaimDenomAdmin {
+  option (amino.name) = "zigchain/x/factory/MsgClaimDenomAdmin";
+
+  option (cosmos.msg.v1.signer) = "signer";
+
+  string signer = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  string denom = 2;
+}
+
+message MsgClaimDenomAdminResponse {
+  string denom = 1;
+}
+
+message MsgDisableDenomAdmin {
+  option (amino.name) = "zigchain/x/factory/MsgDisableDenomAdmin";
+
+  option (cosmos.msg.v1.signer) = "signer";
+
+  string signer = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  string denom = 2;
+}
+
+message MsgDisableDenomAdminResponse {
+  string denom = 1;
+}
+
+service Msg {
+  option (cosmos.msg.v1.service) = true;
+
+  rpc UpdateParams ( MsgUpdateParams ) returns ( MsgUpdateParamsResponse );
+
+  rpc RegisterNativeERC20 ( MsgRegisterNativeERC20 ) returns ( MsgRegisterNativeERC20Response );
+
+  rpc CreateDenom ( MsgCreateDenom ) returns ( MsgCreateDenomResponse );
+
+  rpc SetDenomMetadata ( MsgSetDenomMetadata ) returns ( MsgSetDenomMetadataResponse );
+
+  rpc UpdateDenomURI ( MsgUpdateDenomURI ) returns ( MsgUpdateDenomURIResponse );
+
+  rpc UpdateDenomMintingCap ( MsgUpdateDenomMintingCap ) returns ( MsgUpdateDenomMintingCapResponse );
+
+  rpc UpdateDenomMetadataAuth ( MsgUpdateDenomMetadataAuth ) returns ( MsgUpdateDenomMetadataAuthResponse );
+
+  rpc MintAndSendTokens ( MsgMintAndSendTokens ) returns ( MsgMintAndSendTokensResponse );
+
+  rpc BurnTokens ( MsgBurnTokens ) returns ( MsgBurnTokensResponse );
+
+  rpc WithdrawModuleFees ( MsgWithdrawModuleFees ) returns ( MsgWithdrawModuleFeesResponse );
+
+  rpc ProposeDenomAdmin ( MsgProposeDenomAdmin ) returns ( MsgProposeDenomAdminResponse );
+
+  rpc ClaimDenomAdmin ( MsgClaimDenomAdmin ) returns ( MsgClaimDenomAdminResponse );
+
+  rpc DisableDenomAdmin ( MsgDisableDenomAdmin ) returns ( MsgDisableDenomAdminResponse );
+}

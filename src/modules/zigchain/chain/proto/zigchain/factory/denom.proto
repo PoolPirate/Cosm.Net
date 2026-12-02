@@ -1,0 +1,126 @@
+syntax = "proto3";
+
+package zigchain.factory;
+
+import "gogoproto/gogo.proto";
+
+import "cosmos_proto/cosmos.proto";
+
+import "amino/amino.proto";
+
+option go_package = "cosmossdk.io/api/zigchain/factory";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "DenomProto";
+
+option java_package = "com.zigchain.factory";
+
+option objc_class_prefix = "ZFX";
+
+option php_metadata_namespace = "Zigchain\\Factory\\GPBMetadata";
+
+option php_namespace = "Zigchain\\Factory";
+
+option ruby_package = "Zigchain::Factory";
+
+message Denom {
+  string creator = 1;
+
+  string denom = 2;
+
+  string minting_cap = 3 [
+    (amino.dont_omitempty) = true,
+    (cosmos_proto.scalar) = "cosmos.UInt",
+    (gogoproto.customtype) = "cosmossdk.io/math.Uint",
+    (gogoproto.nullable) = false
+  ];
+
+  string minted = 4 [
+    (amino.dont_omitempty) = true,
+    (cosmos_proto.scalar) = "cosmos.UInt",
+    (gogoproto.customtype) = "cosmossdk.io/math.Uint",
+    (gogoproto.nullable) = false
+  ];
+
+  bool can_change_minting_cap = 5;
+
+  string remaining_mintable = 6 [
+    (amino.dont_omitempty) = true,
+    (cosmos_proto.scalar) = "cosmos.UInt",
+    (gogoproto.customtype) = "cosmossdk.io/math.Uint",
+    (gogoproto.nullable) = false
+  ];
+}
+
+message LegacyDenom {
+  string creator = 1;
+
+  string denom = 2;
+
+  string maxSupply = 3 [
+    (amino.dont_omitempty) = true,
+    (cosmos_proto.scalar) = "cosmos.UInt",
+    (gogoproto.customtype) = "cosmossdk.io/math.Uint",
+    (gogoproto.nullable) = false
+  ];
+
+  string minted = 4 [
+    (amino.dont_omitempty) = true,
+    (cosmos_proto.scalar) = "cosmos.UInt",
+    (gogoproto.customtype) = "cosmossdk.io/math.Uint",
+    (gogoproto.nullable) = false
+  ];
+
+  bool canChangeMaxSupply = 5;
+}
+
+message DenomResponse {
+  string creator = 1;
+
+  string denom = 2;
+
+  string minting_cap = 3 [
+    (amino.dont_omitempty) = true,
+    (cosmos_proto.scalar) = "cosmos.Uint",
+    (gogoproto.customtype) = "cosmossdk.io/math.Uint",
+    (gogoproto.nullable) = false
+  ];
+
+  string max_supply = 4 [
+    (amino.dont_omitempty) = true,
+    (cosmos_proto.scalar) = "cosmos.UInt",
+    (gogoproto.customtype) = "cosmossdk.io/math.Uint",
+    (gogoproto.nullable) = false
+  ];
+
+  string total_minted = 5 [
+    (amino.dont_omitempty) = true,
+    (cosmos_proto.scalar) = "cosmos.UInt",
+    (gogoproto.customtype) = "cosmossdk.io/math.Uint",
+    (gogoproto.nullable) = false
+  ];
+
+  bool can_change_minting_cap = 6;
+
+  string total_burned = 7 [
+    (amino.dont_omitempty) = true,
+    (cosmos_proto.scalar) = "cosmos.UInt",
+    (gogoproto.customtype) = "cosmossdk.io/math.Uint",
+    (gogoproto.nullable) = false
+  ];
+
+  string total_supply = 8 [
+    (amino.dont_omitempty) = true,
+    (cosmos_proto.scalar) = "cosmos.UInt",
+    (gogoproto.customtype) = "cosmossdk.io/math.Uint",
+    (gogoproto.nullable) = false
+  ];
+
+  string remaining_mintable = 9 [
+    (amino.dont_omitempty) = true,
+    (cosmos_proto.scalar) = "cosmos.UInt",
+    (gogoproto.customtype) = "cosmossdk.io/math.Uint",
+    (gogoproto.nullable) = false
+  ];
+}

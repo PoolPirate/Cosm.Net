@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package zigchain.dex;
+
+import "amino/amino.proto";
+
+import "gogoproto/gogo.proto";
+
+import "zigchain/dex/params.proto";
+
+import "zigchain/dex/pool.proto";
+
+import "zigchain/dex/pools_meta.proto";
+
+import "zigchain/dex/pool_uids.proto";
+
+option go_package = "cosmossdk.io/api/zigchain/dex";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "GenesisProto";
+
+option java_package = "com.zigchain.dex";
+
+option objc_class_prefix = "ZDX";
+
+option php_metadata_namespace = "Zigchain\\Dex\\GPBMetadata";
+
+option php_namespace = "Zigchain\\Dex";
+
+option ruby_package = "Zigchain::Dex";
+
+message GenesisState {
+  Params params = 1 [
+    (amino.dont_omitempty) = true,
+    (gogoproto.nullable) = false
+  ];
+
+  repeated Pool pool_list = 2 [(gogoproto.nullable) = false];
+
+  PoolsMeta pools_meta = 3;
+
+  repeated PoolUids pool_uids_list = 4 [(gogoproto.nullable) = false];
+}

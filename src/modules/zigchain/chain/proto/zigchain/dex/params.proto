@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package zigchain.dex;
+
+import "amino/amino.proto";
+
+import "gogoproto/gogo.proto";
+
+option go_package = "cosmossdk.io/api/zigchain/dex";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "ParamsProto";
+
+option java_package = "com.zigchain.dex";
+
+option objc_class_prefix = "ZDX";
+
+option php_metadata_namespace = "Zigchain\\Dex\\GPBMetadata";
+
+option php_namespace = "Zigchain\\Dex";
+
+option ruby_package = "Zigchain::Dex";
+
+message Params {
+  option (amino.name) = "zigchain/x/dex/Params";
+
+  option (gogoproto.equal) = true;
+
+  uint32 new_pool_fee_pct = 1;
+
+  string creation_fee = 2 [
+    (gogoproto.customtype) = "cosmossdk.io/math.Int",
+    (gogoproto.nullable) = false
+  ];
+
+  string beneficiary = 3;
+
+  uint32 minimal_liquidity_lock = 4;
+
+  uint32 max_slippage = 5;
+}

@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package zigchain.factory;
+
+import "amino/amino.proto";
+
+import "gogoproto/gogo.proto";
+
+import "zigchain/factory/params.proto";
+
+import "zigchain/factory/denom.proto";
+
+import "zigchain/factory/denom_auth.proto";
+
+option go_package = "cosmossdk.io/api/zigchain/factory";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "GenesisProto";
+
+option java_package = "com.zigchain.factory";
+
+option objc_class_prefix = "ZFX";
+
+option php_metadata_namespace = "Zigchain\\Factory\\GPBMetadata";
+
+option php_namespace = "Zigchain\\Factory";
+
+option ruby_package = "Zigchain::Factory";
+
+message GenesisState {
+  Params params = 1 [
+    (amino.dont_omitempty) = true,
+    (gogoproto.nullable) = false
+  ];
+
+  repeated Denom denom_list = 2 [(gogoproto.nullable) = false];
+
+  repeated DenomAuth denom_auth_list = 3 [(gogoproto.nullable) = false];
+
+  repeated DenomAuth proposed_denom_auth_list = 4 [(gogoproto.nullable) = false];
+}

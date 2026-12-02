@@ -1,0 +1,273 @@
+syntax = "proto3";
+
+package zigchain.tokenwrapper;
+
+import "amino/amino.proto";
+
+import "cosmos/msg/v1/msg.proto";
+
+import "cosmos_proto/cosmos.proto";
+
+import "gogoproto/gogo.proto";
+
+import "zigchain/tokenwrapper/params.proto";
+
+import "cosmos/base/v1beta1/coin.proto";
+
+option go_package = "cosmossdk.io/api/zigchain/tokenwrapper";
+
+option java_multiple_files = true;
+
+option java_outer_classname = "TxProto";
+
+option java_package = "com.zigchain.tokenwrapper";
+
+option objc_class_prefix = "ZTX";
+
+option php_metadata_namespace = "Zigchain\\Tokenwrapper\\GPBMetadata";
+
+option php_namespace = "Zigchain\\Tokenwrapper";
+
+option ruby_package = "Zigchain::Tokenwrapper";
+
+message MsgUpdateParams {
+  option (amino.name) = "zigchain/x/tokenwrapper/MsgUpdateParams";
+
+  option (cosmos.msg.v1.signer) = "authority";
+
+  string authority = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  Params params = 2 [
+    (amino.dont_omitempty) = true,
+    (gogoproto.nullable) = false
+  ];
+}
+
+message MsgUpdateParamsResponse {
+  string authority = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  Params params = 2 [
+    (amino.dont_omitempty) = true,
+    (gogoproto.nullable) = false
+  ];
+}
+
+message MsgFundModuleWallet {
+  option (amino.name) = "zigchain/x/tokenwrapper/MsgFundModuleWallet";
+
+  option (cosmos.msg.v1.signer) = "signer";
+
+  string signer = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  repeated cosmos.base.v1beta1.Coin amount = 2 [(gogoproto.nullable) = false];
+}
+
+message MsgFundModuleWalletResponse {
+  string signer = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  repeated cosmos.base.v1beta1.Coin amount = 2 [(gogoproto.nullable) = false];
+
+  repeated cosmos.base.v1beta1.Coin balances = 3 [(gogoproto.nullable) = false];
+
+  string module_address = 4 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+
+message MsgWithdrawFromModuleWallet {
+  option (amino.name) = "zigchain/x/tokenwrapper/MsgWithdrawFromModuleWallet";
+
+  option (cosmos.msg.v1.signer) = "signer";
+
+  string signer = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  repeated cosmos.base.v1beta1.Coin amount = 2 [(gogoproto.nullable) = false];
+}
+
+message MsgWithdrawFromModuleWalletResponse {
+  string signer = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  repeated cosmos.base.v1beta1.Coin amount = 2 [(gogoproto.nullable) = false];
+
+  repeated cosmos.base.v1beta1.Coin balances = 3 [(gogoproto.nullable) = false];
+
+  string module_address = 4 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  string receiver = 5 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+
+message MsgEnableTokenWrapper {
+  option (amino.name) = "zigchain/x/tokenwrapper/MsgEnableTokenWrapper";
+
+  option (cosmos.msg.v1.signer) = "signer";
+
+  string signer = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+
+message MsgEnableTokenWrapperResponse {
+  string signer = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  bool enabled = 2;
+}
+
+message MsgDisableTokenWrapper {
+  option (amino.name) = "zigchain/x/tokenwrapper/MsgDisableTokenWrapper";
+
+  option (cosmos.msg.v1.signer) = "signer";
+
+  string signer = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+
+message MsgDisableTokenWrapperResponse {
+  string signer = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  bool enabled = 2;
+}
+
+message MsgUpdateIbcSettings {
+  option (amino.name) = "zigchain/x/tokenwrapper/MsgUpdateIbcSettings";
+
+  option (cosmos.msg.v1.signer) = "signer";
+
+  string signer = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  string native_client_id = 2;
+
+  string counterparty_client_id = 3;
+
+  string native_port = 4;
+
+  string counterparty_port = 5;
+
+  string native_channel = 6;
+
+  string counterparty_channel = 7;
+
+  string denom = 8;
+
+  uint32 decimal_difference = 9;
+}
+
+message MsgUpdateIbcSettingsResponse {
+  string signer = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  string native_client_id = 2;
+
+  string counterparty_client_id = 3;
+
+  string native_port = 4;
+
+  string counterparty_port = 5;
+
+  string native_channel = 6;
+
+  string counterparty_channel = 7;
+
+  string denom = 8;
+
+  uint32 decimal_difference = 9;
+}
+
+message MsgAddPauserAddress {
+  option (amino.name) = "zigchain/x/tokenwrapper/MsgAddPauserAddress";
+
+  option (cosmos.msg.v1.signer) = "signer";
+
+  string signer = 1;
+
+  string new_pauser = 2;
+}
+
+message MsgAddPauserAddressResponse {
+  string signer = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  repeated string pauser_addresses = 6 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+
+message MsgRemovePauserAddress {
+  option (amino.name) = "zigchain/x/tokenwrapper/MsgRemovePauserAddress";
+
+  option (cosmos.msg.v1.signer) = "signer";
+
+  string signer = 1;
+
+  string pauser = 2;
+}
+
+message MsgRemovePauserAddressResponse {
+  string signer = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  repeated string pauser_addresses = 6 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+
+message MsgProposeOperatorAddress {
+  option (amino.name) = "zigchain/x/tokenwrapper/MsgProposeOperatorAddress";
+
+  option (cosmos.msg.v1.signer) = "signer";
+
+  string signer = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  string new_operator = 2 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+
+message MsgProposeOperatorAddressResponse {
+  string signer = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  string proposed_operator_address = 2 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+
+message MsgClaimOperatorAddress {
+  option (amino.name) = "zigchain/x/tokenwrapper/MsgClaimOperatorAddress";
+
+  option (cosmos.msg.v1.signer) = "signer";
+
+  string signer = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+
+message MsgClaimOperatorAddressResponse {
+  string signer = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  string operator_address = 2 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+
+message MsgRecoverZig {
+  option (cosmos.msg.v1.signer) = "signer";
+
+  string signer = 1;
+
+  string address = 2;
+}
+
+message MsgRecoverZigResponse {
+  string signer = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  string receiving_address = 2 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  cosmos.base.v1beta1.Coin locked_ibc_amount = 3 [(gogoproto.nullable) = false];
+
+  cosmos.base.v1beta1.Coin unlocked_native_amount = 4 [(gogoproto.nullable) = false];
+}
+
+service Msg {
+  option (cosmos.msg.v1.service) = true;
+
+  rpc UpdateParams ( MsgUpdateParams ) returns ( MsgUpdateParamsResponse );
+
+  rpc FundModuleWallet ( MsgFundModuleWallet ) returns ( MsgFundModuleWalletResponse );
+
+  rpc WithdrawFromModuleWallet ( MsgWithdrawFromModuleWallet ) returns ( MsgWithdrawFromModuleWalletResponse );
+
+  rpc EnableTokenWrapper ( MsgEnableTokenWrapper ) returns ( MsgEnableTokenWrapperResponse );
+
+  rpc DisableTokenWrapper ( MsgDisableTokenWrapper ) returns ( MsgDisableTokenWrapperResponse );
+
+  rpc UpdateIbcSettings ( MsgUpdateIbcSettings ) returns ( MsgUpdateIbcSettingsResponse );
+
+  rpc AddPauserAddress ( MsgAddPauserAddress ) returns ( MsgAddPauserAddressResponse );
+
+  rpc RemovePauserAddress ( MsgRemovePauserAddress ) returns ( MsgRemovePauserAddressResponse );
+
+  rpc ProposeOperatorAddress ( MsgProposeOperatorAddress ) returns ( MsgProposeOperatorAddressResponse );
+
+  rpc ClaimOperatorAddress ( MsgClaimOperatorAddress ) returns ( MsgClaimOperatorAddressResponse );
+
+  rpc RecoverZig ( MsgRecoverZig ) returns ( MsgRecoverZigResponse );
+}
