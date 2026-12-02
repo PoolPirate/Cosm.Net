@@ -1,0 +1,73 @@
+<Solution>
+  <Folder Name="/bench/">
+    <Project Path="bench/Cosm.Net.Bench.csproj" />
+  </Folder>
+  <Folder Name="/gen/">
+    <Project Path="gen/common/Cosm.Net.Generators.Common.csproj" />
+    <Project Path="gen/proto-module/Cosm.Net.Generators.Proto.csproj" />
+    <Project Path="gen/wasm-schema/Cosm.Net.Generators.CosmWasm.csproj" />
+  </Folder>
+  <Folder Name="/lib/">
+    <File Path=".editorconfig" />
+    <File Path="lib/secp256k1.dll" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Cosm.Net/Cosm.Net.csproj" />
+  </Folder>
+  <Folder Name="/src/modules/">
+    <Project Path="src/modules/agoric/Cosm.Net.Agoric.csproj" />
+    <Project Path="src/modules/akash/Cosm.Net.Akash.csproj" />
+    <Project Path="src/modules/andromeda/Cosm.Net.Andromeda.csproj" />
+    <Project Path="src/modules/archway/Cosm.Net.Archway.csproj" />
+    <Project Path="src/modules/axelar/Cosm.Net.Axelar.csproj" />
+    <Project Path="src/modules/babylon/Cosm.Net.Babylon.csproj" />
+    <Project Path="src/modules/band/Cosm.Net.Band.csproj" />
+    <Project Path="src/modules/celestia/Cosm.Net.Celestia.csproj" />
+    <Project Path="src/modules/chihuahua/Cosm.Net.Chihuahua.csproj" />
+    <Project Path="src/modules/comdex/Cosm.Net.Comdex.csproj" />
+    <Project Path="src/modules/composable/Cosm.Net.Composable.csproj" />
+    <Project Path="src/modules/cudos/Cosm.Net.Cudos.csproj" />
+    <Project Path="src/modules/decentr/Cosm.Net.Decentr.csproj" />
+    <Project Path="src/modules/dungeon-chain/Cosm.Net.DungeonChain.csproj" />
+    <Project Path="src/modules/dydx/Cosm.Net.DyDx.csproj" />
+    <Project Path="src/modules/dymension/Cosm.Net.Dymension.csproj" />
+    <Project Path="src/modules/elys/Cosm.Net.Elys.csproj" />
+    <Project Path="src/modules/fetchai/Cosm.Net.FetchAi.csproj" />
+    <Project Path="src/modules/gaia/Cosm.Net.Gaia.csproj" />
+    <Project Path="src/modules/gravity-bridge/Cosm.Net.GravityBridge.csproj" />
+    <Project Path="src/modules/initia/Cosm.Net.Initia.csproj" />
+    <Project Path="src/modules/injective/Cosm.Net.Injective.csproj" />
+    <Project Path="src/modules/jackal/Cosm.Net.Jackal.csproj" />
+    <Project Path="src/modules/juno/Cosm.Net.Juno.csproj" />
+    <Project Path="src/modules/kava/Cosm.Net.Kava.csproj" />
+    <Project Path="src/modules/kujira/Cosm.Net.Kujira.csproj" />
+    <Project Path="src/modules/mantra/Cosm.Net.Mantra.csproj" />
+    <Project Path="src/modules/migaloo/Cosm.Net.Migaloo.csproj" />
+    <Project Path="src/modules/neutron/Cosm.Net.Neutron.csproj" />
+    <Project Path="src/modules/nibiru/Cosm.Net.Nibiru.csproj" />
+    <Project Path="src/modules/noble/Cosm.Net.Noble.csproj" />
+    <Project Path="src/modules/nolus/Cosm.Net.Nolus.csproj" />
+    <Project Path="src/modules/omniflix/Cosm.Net.Omniflix.csproj" />
+    <Project Path="src/modules/orai/Cosm.Net.Orai.csproj" />
+    <Project Path="src/modules/osmosis-indexer/Cosm.Net.Osmosis-Indexer.csproj" />
+    <Project Path="src/modules/osmosis/Cosm.Net.Osmosis.csproj" />
+    <Project Path="src/modules/persistence/Cosm.Net.Persistence.csproj" />
+    <Project Path="src/modules/saga/Cosm.Net.Saga.csproj" />
+    <Project Path="src/modules/secret/Cosm.Net.Secret.csproj" />
+    <Project Path="src/modules/sei/Cosm.Net.Sei.csproj" />
+    <Project Path="src/modules/sommelier/Cosm.Net.Sommelier.csproj" />
+    <Project Path="src/modules/stargaze/Cosm.Net.Stargaze.csproj" />
+    <Project Path="src/modules/stride/Cosm.Net.Stride.csproj" />
+    <Project Path="src/modules/terra-classic/Cosm.Net.TerraClassic.csproj" />
+    <Project Path="src/modules/terra/Cosm.Net.Terra.csproj" />
+    <Project Path="src/modules/thorchain/Cosm.Net.Thorchain.csproj" />
+    <Project Path="src/modules/umee/Cosm.Net.Umee.csproj" />
+    <Project Path="src/modules/xion/Cosm.Net.Xion.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="test/Cosm.Net.Test.csproj" />
+  </Folder>
+</Solution>
